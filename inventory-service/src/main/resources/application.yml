@@ -1,0 +1,43 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: inventory-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/nexus_wms_inventory
+    username: nexus
+    password: nexus
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: nexus
+    password: nexus
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/nexus-wms
+
+inventory:
+  rabbitmq:
+    exchange: inventory.stock.exchange
+    queue: inventory.stock.update.queue
+    routing-key: inventory.stock.update
+
+logging:
+  level:
+    com.nexuswms.inventory: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

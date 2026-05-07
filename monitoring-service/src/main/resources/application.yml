@@ -1,0 +1,32 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: monitoring-service
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: nexus
+    password: nexus
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/nexus-wms
+
+monitoring:
+  rabbitmq:
+    exchange: inventory.stock.exchange
+    queue: inventory.stock.update.queue
+    routing-key: inventory.stock.update
+
+logging:
+  level:
+    com.nexuswms.monitoring: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
